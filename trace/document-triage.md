@@ -27,13 +27,13 @@ to check your work.
 
 | Link | What you found |
 | --- | --- |
-| Intent | |
-| Requirement | |
-| Scenario | |
-| Feature | |
-| Code | |
-| Evidence | |
-| Not proven by the evidence | |
+| Intent | Brief prompt: "Time prior-authorization requests and appeals; flag expedited ones; alert at half the window." |
+| Requirement | 003-FR-014: start a deadline clock at receipt, including nights, weekends and holidays, for every prior-authorization request, appeal or grievance |
+| Scenario | 003-US4-AS3: an expedited appeal received at 11:40 p.m. on a Saturday keeps its clock at 11:40 p.m. and notifies the on-call queue |
+| Feature | features/document-triage.feature, "An expedited weekend appeal keeps its original clock" (received at 2026-11-21T23:40:00Z, a Saturday night) |
+| Code | src/document-triage.js, triageDocument: for appeal-or-grievance/prior-authorization types, clockStartsAt is always set to receivedAt and priority is "expedited" when expedited or urgencyUncertain is true; no on-call queue notification is produced |
+| Evidence | npm run test:bdd -- --tags @003-US4-AS3: 1 scenario (1 passed) |
+| Not proven by the evidence | That the on-call queue is notified when an expedited document arrives outside business hours (003-FR-016) |
 
 ## Gaps
 
